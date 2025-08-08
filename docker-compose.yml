@@ -1,6 +1,21 @@
 version: "3.8"
 
 services:
+    frontend:
+        build:
+            context: ./frontend
+            dockerfile: Dockerfile
+        ports:
+            - "3000:3000"
+        volumes:
+            - ./frontend:/app
+            - /app/node_modules
+        environment:
+            - CHOKIDAR_USEPOLLING=true
+        stdin_open: true
+        tty: true
+
+    # backend
     nginx:
         image: nginx:alpine
         ports:
@@ -10,13 +25,14 @@ services:
             - ./backend:/var/www/html
         depends_on:
             - php
-            - mysql
 
     php:
         build:
             context: ./backend
         volumes:
             - ./backend:/var/www/html
+        depends_on:
+            - mysql
 
     mysql:
         image: mysql:8.0
@@ -25,16 +41,11 @@ services:
             MYSQL_DATABASE: scandiweb_test
         volumes:
             - mysql_data:/var/lib/mysql
-
-    frontend:
-        build:
-            context: ./frontend
-        ports:
-            - "3000:3000"
-        volumes:
-            - ./frontend:/app
-        stdin_open: true
-        tty: true
+        healthcheck:
+            test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+            interval: 5s
+            timeout: 10s
+            retries: 5
 
 volumes:
     mysql_data:
