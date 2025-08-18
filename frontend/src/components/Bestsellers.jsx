@@ -1,41 +1,15 @@
 import { useState, useEffect } from "react";
-import pants1 from "../assets/pants1.jpg";
-import tshirt1 from "../assets/tshirt1.jpg";
-import shirt1 from "../assets/shirt1.jpg";
-import pants2 from "../assets/pants2.jpg";
-import shorts1 from "../assets/shorts1.jpg";
-import hoodie from "../assets/hoodie.jpg";
-import hoodie2 from "../assets/hoodie2.jpg";
-import shirt2 from "../assets/shirt2.jpg";
-import shorts2 from "../assets/shorts2.jpg";
-import tshirt2 from "../assets/t-shirt1.jpg";
+import { allItems } from "../data/products";
 
 export default function Bestsellery() {
-    const allItems = [
-        { img: pants1, name: "Spodnie Classic", price: 129 },
-        { img: tshirt1, name: "Koszulka Basic", price: 59 },
-        { img: shirt1, name: "Koszula Slim", price: 149 },
-        { img: pants2, name: "Spodnie Cargo", price: 139 },
-        { img: shorts1, name: "Szorty Summer", price: 99 },
-        { img: hoodie, name: "Bluza Hoodie", price: 179 },
-        { img: hoodie2, name: "Bluza Zip", price: 189 },
-        { img: shirt2, name: "Koszula Oxford", price: 159 },
-        { img: shorts2, name: "Szorty Sport", price: 109 },
-        { img: tshirt2, name: "Koszulka Graphic", price: 69 },
-    ];
-
     const [startIndex, setStartIndex] = useState(0);
     const visibleCount = 5;
 
-    const handlePrev = () => {
-        setStartIndex((prev) => Math.max(prev - 1, 0));
-    };
-
-    const handleNext = () => {
+    const handlePrev = () => setStartIndex((prev) => Math.max(prev - 1, 0));
+    const handleNext = () =>
         setStartIndex((prev) =>
             Math.min(prev + 1, allItems.length - visibleCount)
         );
-    };
 
     const visibleItems = allItems.slice(startIndex, startIndex + visibleCount);
 
