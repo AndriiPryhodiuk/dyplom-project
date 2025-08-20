@@ -1,7 +1,5 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import SearchIcon from "@mui/icons-material/Search";
-import FavoriteIcon from "@mui/icons-material/Favorite";
 import ShoppingCartIcon from "@mui/icons-material/ShoppingCart";
 
 export default function Header() {
@@ -57,12 +55,6 @@ export default function Header() {
                     </nav>
 
                     <div className="flex space-x-4 text-3xl">
-                        <button>
-                            <SearchIcon />
-                        </button>
-                        <button>
-                            <FavoriteIcon />
-                        </button>
                         <button>
                             <ShoppingCartIcon />
                         </button>

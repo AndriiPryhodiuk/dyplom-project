@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { Link } from "react-router-dom"; // ✅ додано
 import { allItems } from "../data/products";
 
 export default function Bestsellery() {
@@ -26,9 +27,12 @@ export default function Bestsellery() {
         <section className="px-4 md:px-8 py-12 w-full relative">
             <div className="flex justify-between items-center mb-6">
                 <h3 className="text-2xl font-bold px-3">Bestsellery</h3>
-                <button className="bg-black text-white px-5 py-2 rounded-full">
+                <Link
+                    to="/catalog"
+                    className="bg-black text-white px-5 py-2 rounded-full hover:bg-gray-800 transition"
+                >
                     DO KATALOGU
-                </button>
+                </Link>
             </div>
 
             <div className="relative w-full">
@@ -46,10 +50,11 @@ export default function Bestsellery() {
                 </button>
 
                 <div className="grid grid-cols-5 gap-6 w-full">
-                    {visibleItems.map((item, i) => (
-                        <div
-                            key={i}
-                            className="w-full flex flex-col items-center"
+                    {visibleItems.map((item) => (
+                        <Link
+                            to={`/product/${item.id}`}
+                            key={item.id}
+                            className="w-full flex flex-col items-center hover:shadow-lg transition rounded-lg p-2"
                         >
                             <div className="w-full h-72 md:h-80 flex-shrink-0 relative">
                                 <img
@@ -64,7 +69,7 @@ export default function Bestsellery() {
                             <p className="text-center font-bold">
                                 {item.price} zł
                             </p>
-                        </div>
+                        </Link>
                     ))}
                 </div>
             </div>
